@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Participant Check-in - EventSync</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: white;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: #17243a;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #22d3ee;
+        }
+
+        select, input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            box-sizing: border-box;
+            border-radius: 6px;
+            border: none;
+        }
+
+        button {
+            background: #06b6d4;
+            color: #07111f;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        a {
+            color: #22d3ee;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Participant Check-in</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Select Workshop Session</label>
+
+        <select name="session_id" required>
+            {% for session in sessions %}
+                <option value="{{ session.id }}">
+                    {{ session.title }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Enter Check-in Code</label>
+
+        <input
+            type="text"
+            name="checkin_code"
+            placeholder="Enter temporary code"
+            required
+        >
+
+        <button type="submit">
+            Confirm Check-in
+        </button>
+
+    </form>
+
+    <p>
+        <a href="{{ url_for('dashboard') }}">
+            Back to Dashboard
+        </a>
+    </p>
+
+</div>
+
+</body>
+</html>

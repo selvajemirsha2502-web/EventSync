@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Workshop Sessions - EventSync</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: white;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #22d3ee;
+        }
+
+        .session {
+            background: #17243a;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        a {
+            color: #22d3ee;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Workshop Sessions</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <p>
+        <a href="{{ url_for('create_session') }}">
+            + Create New Session
+        </a>
+    </p>
+
+    {% if sessions %}
+        {% for session in sessions %}
+            <div class="session">
+                <h2>{{ session.title }}</h2>
+
+                <p>Event:
+                    {{ session.event.title }}
+                </p>
+
+                <p>Start:
+                    {{ session.start_time }}
+                </p>
+
+                <p>End:
+                    {{ session.end_time }}
+                </p>
+
+                <p>Capacity:
+                    {{ session.capacity }}
+                </p>
+
+<form method="POST"
+      action="{{ url_for('generate_checkin_code', session_id=session.id) }}">
+
+    <button type="submit">
+        Generate Check-in Code
+    </button>
+
+</form>
+
+{% if session.checkin_code != "PENDING" %}
+    <p>
+        Check-in Code: <strong>{{ session.checkin_code }}</strong>
+    </p>
+
+    <p>
+        Expires At: {{ session.code_expires_at }}
+    </p>
+{% endif %}
+
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No workshop sessions available yet.</p>
+    {% endif %}
+
+    <p>
+        <a href="{{ url_for('dashboard') }}">
+            Back to Dashboard
+        </a>
+    </p>
+
+</div>
+
+</body>
+</html>

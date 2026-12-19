@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance History - EventSync</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: white;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #22d3ee;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #17243a;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #334155;
+            text-align: left;
+        }
+
+        th {
+            color: #22d3ee;
+        }
+
+        a {
+            color: #22d3ee;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Attendance History</h1>
+
+    {% if records %}
+
+    <table>
+        <tr>
+            <th>Participant ID</th>
+            <th>Session ID</th>
+            <th>Checked By</th>
+            <th>Check-in Time</th>
+        </tr>
+
+        {% for record in records %}
+        <tr>
+            <td>{{ record.participant_id }}</td>
+            <td>{{ record.session_id }}</td>
+            <td>{{ record.checked_by }}</td>
+            <td>{{ record.checked_at }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <p>No attendance records available yet.</p>
+
+    {% endif %}
+
+    <p>
+        <a href="{{ url_for('dashboard') }}">
+            Back to Dashboard
+        </a>
+    </p>
+
+</div>
+
+</body>
+</html>

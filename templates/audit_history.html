@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Audit History - EventSync</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: white;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #22d3ee;
+        }
+
+        .entry {
+            background: #17243a;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        a {
+            color: #22d3ee;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>Audit History</h1>
+    <p>Track important activities in EventSync.</p>
+
+    {% if entries %}
+        {% for entry in entries %}
+            <div class="entry">
+                <h3>{{ entry.action }}</h3>
+                <p>Details: {{ entry.details }}</p>
+                <p>User ID: {{ entry.user_id }}</p>
+                <p>Date: {{ entry.created_at }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No audit records available yet.</p>
+    {% endif %}
+
+    <p>
+        <a href="{{ url_for('dashboard') }}">
+            Back to Dashboard
+        </a>
+    </p>
+
+</div>
+</body>
+</html>
