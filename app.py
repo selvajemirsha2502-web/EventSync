@@ -15,6 +15,7 @@ from werkzeug.security import (
 
 import secrets
 from datetime import datetime, timedelta
+import os
 
 from config import Config
 from models import (
@@ -112,6 +113,18 @@ def login():
         user = User.query.filter_by(email=email).first()
 
         if user and check_password_hash(user.password, password):
+
+            organizer_email = os.environ.get(
+                "ORGANIZER_EMAIL", ""
+            ).strip().lower()
+
+            if user.email.strip().lower() == organizer_email:
+                user.role = "organizer"
+            else:
+                user.role = "participant"
+
+            db.session.commit()
+
             login_user(user)
             return redirect(url_for("dashboard"))
 
